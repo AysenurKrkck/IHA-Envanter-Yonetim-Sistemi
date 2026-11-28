@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-main: #090e1a;
+    --bg-surface: #131c31;
+    --bg-surface-hover: #1b2742;
+    --border-subtle: #263450;
+    --accent-cyan: #38bdf8;
+    --accent-cyan-hover: #0284c7;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+}
+
+/* Genel Gövde ve Silik Teknik Izgara Dokusu */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-main);
+    background-image: radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+/* Glassmorphism Üst Menü (Navbar) ve Footer */
+.navbar {
+    background-color: rgba(9, 14, 26, 0.85) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+.navbar-brand {
+    letter-spacing: 0.02em;
+    text-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+}
+
+.nav-link {
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+    .nav-link:hover {
+        color: var(--accent-cyan) !important;
+    }
+
+footer.bg-dark {
+    background-color: #060a13 !important;
+    border-top: 1px solid var(--border-subtle) !important;
+}
+
+/* Kartlar ve Form Kapsayıcıları */
+.card, .border.p-3 {
+    background-color: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 14px;
+    color: var(--text-primary) !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+/* İstatistik Kartları Hover Efekti */
+.row.g-4 .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, 0.5) !important;
+    box-shadow: 0 14px 30px -5px rgba(2, 132, 199, 0.25);
+}
+
+.card-header {
+    border-bottom: 1px solid var(--border-subtle) !important;
+    border-top-left-radius: 13px !important;
+    border-top-right-radius: 13px !important;
+}
+
+    .card-header.bg-white, .bg-light {
+        background: linear-gradient(145deg, #162038, #11192c) !important;
+        color: #f8fafc !important;
+        border-color: var(--border-subtle) !important;
+    }
+
+/* Koyu Temada Soluk Metin Düzeltmesi */
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* Tablolar ve Görsel Önizlemeler */
+.table {
+    --bs-table-bg: var(--bg-surface);
+    --bs-table-color: var(--text-primary);
+    --bs-table-striped-bg: #17223b;
+    --bs-table-striped-color: var(--text-primary);
+    --bs-table-hover-bg: var(--bg-surface-hover);
+    --bs-table-hover-color: #ffffff;
+    color: var(--text-primary) !important;
+    border-color: var(--border-subtle);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+    .table td, .table th {
+        color: var(--text-primary) !important;
+        border-color: var(--border-subtle) !important;
+        padding: 0.85rem 0.75rem;
+    }
+
+    .table thead th {
+        background-color: #0b1120 !important;
+        color: var(--accent-cyan) !important;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.05em;
+    }
+
+    .table tbody tr {
+        transition: background-color 0.15s ease;
+    }
+
+    .table tbody img {
+        border: 1px solid var(--border-subtle);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .table tbody img:hover {
+            transform: scale(1.15);
+            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+        }
+
+/* Liste Grupları ve Kod Etiketleri (Mimari & Mevzuat Sayfası) */
+.list-group-item {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-subtle) !important;
+    padding: 0.85rem 1rem;
+}
+
+    .list-group-item code {
+        background-color: #090e1a;
+        color: #f472b6;
+        border: 1px solid #263450;
+        padding: 2px 7px;
+        border-radius: 6px;
+        font-size: 0.85em;
+    }
+
+/* Form Input, Select ve Dosya Seçici */
+.form-control, .form-select {
+    background-color: #0b1120;
+    border: 1px solid #334155;
+    color: #f8fafc;
+    border-radius: 8px;
+    padding: 0.6rem 0.85rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .form-control:focus, .form-select:focus {
+        background-color: #0b1120;
+        border-color: var(--accent-cyan);
+        box-shadow: 0 0 0 0.25rem rgba(56, 189, 248, 0.18);
+        color: #ffffff;
+    }
+
+    .form-control:disabled {
+        background-color: #162038;
+        color: var(--text-secondary);
+        opacity: 0.85;
+    }
+
+/* Butonlar ve Başlık Vurguları */
+.text-primary {
+    color: var(--accent-cyan) !important;
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+    .btn:hover {
+        transform: translateY(-1px);
+    }
+
+.btn-primary {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    border: none;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+}
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #0ea5e9, #0284c7);
+        box-shadow: 0 6px 16px rgba(14, 165, 233, 0.4);
+    }
+
+/* Alert Bildirim Kutuları (Koyu Tema Uyumlu) */
+.alert-success {
+    background-color: rgba(16, 185, 129, 0.15);
+    border-color: rgba(16, 185, 129, 0.4);
+    color: #6ee7b7;
+}
+
+.alert-warning {
+    background-color: rgba(245, 158, 11, 0.15);
+    border-color: rgba(245, 158, 11, 0.4);
+    color: #fcd34d;
+}
+
+/* Özel Koyu Kaydırma Çubuğu (Scrollbar) */
+::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #090e1a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #263450;
+    border-radius: 6px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #38bdf8;
+    }
+
+/* Genel Tipografi ve Eleman Ölçekleme (Daha Kompakt Görünüm) */
+html {
+    font-size: 14.5px; /* Varsayılan 16px yerine tüm rem tabanlı Bootstrap boyutlarını orantılı küçültür */
+}
+
+body {
+    font-size: 0.92rem;
+}
+
+h1, .h1, .display-5 {
+    font-size: 1.85rem !important;
+}
+
+h2, .h2 {
+    font-size: 1.4rem !important;
+}
+
+h5, .h5 {
+    font-size: 1.05rem !important;
+}
+
+.fs-5 {
+    font-size: 1rem !important;
+}
+
+/* Büyük Butonların (btn-lg) ve Tablo Satırlarının Zarif Hale Getirilmesi */
+.btn-lg {
+    padding: 0.5rem 1.1rem;
+    font-size: 0.95rem;
+}
+
+.table td, .table th {
+    padding: 0.6rem 0.7rem;
+    font-size: 0.9rem;
+}
+
+.form-control, .form-select, .list-group-item {
+    font-size: 0.9rem;
+}
+
+.alert-danger {
+    background-color: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+}

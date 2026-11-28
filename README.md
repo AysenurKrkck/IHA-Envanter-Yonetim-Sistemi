@@ -71,11 +71,12 @@ Tarayıcınızda https://localhost:<port> adresine giderek uygulamayı görünt�
 # 📜 Lisans | License
 Bu proje MIT Lisansı altında lisanslanmıştır. Detaylar için LICENSE dosyasına göz atabilirsiniz
 
-<!--
+## 📸 Ekran Görüntüleri | Screenshots
+
 <img width="1400" height="917" alt="anasayfa" src="https://github.com/user-attachments/assets/dc798c34-2ef6-4154-88ff-c2f4a03cffc3" />
 <img width="1347" height="547" alt="droneturleri" src="https://github.com/user-attachments/assets/3867afa2-e4a2-4d11-8263-37a20cf51cb1" />
 <img width="1347" height="860" alt="droneenvanteri" src="https://github.com/user-attachments/assets/64fa0c2e-11f9-4784-9649-b64b15950db8" />
 <img width="1348" height="702" alt="djı" src="https://github.com/user-attachments/assets/32a39c0b-e4a6-421c-86c5-ca5b52e3a314" />
 <img width="1331" height="920" alt="mevzuat" src="https://github.com/user-attachments/assets/a7f62147-8edb-4430-b164-2143b7c8fcd0" />
 
--->
+

@@ -1,0 +1,21 @@
+﻿@model DroneTuru
+
+<form method="post">
+    <input asp-for="Id" hidden />
+    <div class="border p-3 mt-5">
+        <div class="row pb-3">
+            <h2 class="text-primary">Drone Türü Sil</h2>
+            <hr />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Ad" class="p-0"></label>
+            <input asp-for="Ad" disabled class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-lg btn-danger" style="width:200px">Sil</button>
+        <a asp-controller="DroneTuru" asp-action="Index" class="btn btn-lg btn-secondary" style="width:250px">
+            Drone Türlerine Geri Dön
+        </a>
+    </div>
+</form>

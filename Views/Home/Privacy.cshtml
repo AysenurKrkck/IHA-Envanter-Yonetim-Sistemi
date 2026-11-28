@@ -1,0 +1,115 @@
+﻿@{
+    ViewData["Title"] = "Sistem Mimarisi ve İHA Mevzuatı";
+}
+
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="text-primary fw-bold">Sistem Mimarisi ve SHGM İHA Mevzuatı</h2>
+            <p class="text-muted">
+                Bu sayfa, İHA Envanter Yönetim Sistemi'nin yazılım mimarisini ve envanterdeki hava araçlarının tabi olduğu Sivil Havacılık Genel Müdürlüğü (SHGM) yasal sınıflandırmalarını özetlemektedir.
+            </p>
+            <hr />
+        </div>
+    </div>
+
+    <!-- Bölüm 1: Yazılım Mimarisi ve Kullanılan Teknolojiler -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-primary">
+                <div class="card-header bg-primary text-white fw-bold">
+                    Yazılım Mimarisi ve Tasarım Desenleri
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <strong>Framework:</strong> ASP.NET Core 8.0 MVC (Model-View-Controller)
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Veritabanı Yaklaşımı:</strong> Entity Framework Core – Code First & LocalDB
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Tasarım Deseni:</strong> Generic Repository Design Pattern (<code>IRepository&lt;T&gt;</code>)
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Bağımlılık Yönetimi:</strong> Constructor Dependency Injection (<code>AddScoped</code>)
+                        </li>
+                        <li class="list-group-item">
+                            <strong>İlişkisel Yapı:</strong> <code>DroneTuru</code> (1) — <code>Drone</code> (N) Foreign Key ilişkisi
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Doğrulama (Validation):</strong> Data Annotations (Server-Side) + jQuery Unobtrusive Validation (Client-Side)
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bölüm 2: Veri Güvenliği ve Envanter Sorumluluğu -->
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-secondary">
+                <div class="card-header bg-secondary text-white fw-bold">
+                    Envanter Güvenliği ve Operasyonel İlkeler
+                </div>
+                <div class="card-body">
+                    <p>
+                        Envanter sistemine kaydedilen tüm İHA platformları; seri/model tanımları, maksimum havada kalış süreleri ve platform kategorileri bazında kayıt altına alınmaktadır.
+                    </p>
+                    <ul>
+                        <li class="mb-2">
+                            <strong>Referans Bütünlüğü:</strong> Her İHA kaydı mutlaka geçerli bir <code>DroneTuru</code> kategorisine bağlıdır; tanımsız kategoriyle kayıt oluşturulmasına sistem izin vermez.
+                        </li>
+                        <li class="mb-2">
+                            <strong>Kayıt Doğrulama:</strong> Uçuş süresi (1–300 dk) ve birim maliyet aralıkları hem istemci hem sunucu tarafında denetlenir.
+                        </li>
+                        <li class="mb-2">
+                            <strong>Uçuş Öncesi Kontrol:</strong> Ticari ve operasyonel uçuşlar öncesinde SHGM İHA Kayıt Sistemi üzerinden uçuş izni ve NOTAM kontrollerinin yapılması zorunludur.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bölüm 3: SHGM İHA Sınıflandırma Tablosu -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white fw-bold">
+            SHGM SHT-İHA Talimatına Göre İHA Sınıfları
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>İHA Sınıfı</th>
+                            <th>Azami Kalkış Ağırlığı (MTOW)</th>
+                            <th>Kayıt ve Pilotaj Gerekliliği</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold">İHA-0</td>
+                            <td>500 gr – 4 kg arası</td>
+                            <td>SHGM sistemine kayıt zorunlu; ticari uçuşlar için İHA-0 Ticari Pilot Lisansı gerekir.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">İHA-1</td>
+                            <td>4 kg – 25 kg arası</td>
+                            <td>SHGM kaydı, uçuş izni ve ticari operasyonlarda İHA-1 Ticari Pilot Lisansı zorunludur.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">İHA-2</td>
+                            <td>25 kg – 150 kg arası</td>
+                            <td>Özel uçuşa elverişlilik sertifikası, teknik bakım kaydı ve İHA-2 pilot lisansı gerekir.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">İHA-3</td>
+                            <td>150 kg ve üzeri</td>
+                            <td>Sertifikalı hava aracı statüsündedir; özel havacılık ve hava sahası izinlerine tabidir.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

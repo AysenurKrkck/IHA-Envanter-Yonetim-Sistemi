@@ -1,0 +1,41 @@
+﻿@model Drone
+
+<form method="post">
+    <input asp-for="Id" hidden />
+    <div class="border p-3 mt-5">
+        <div class="row pb-3">
+            <h2 class="text-primary">Drone Sil</h2>
+            <hr />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ModelAdi" class="p-0"></label>
+            <input asp-for="ModelAdi" disabled class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Uretici" class="p-0"></label>
+            <input asp-for="Uretici" disabled class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Aciklama" class="p-0"></label>
+            <input asp-for="Aciklama" disabled class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="UcusSuresi" class="p-0"></label>
+            <input asp-for="UcusSuresi" disabled class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Fiyat" class="p-0"></label>
+            <input asp-for="Fiyat" disabled class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-lg btn-danger" style="width:200px">Sil</button>
+        <a asp-controller="Drone" asp-action="Index" class="btn btn-lg btn-secondary" style="width:250px">
+            Envantere Geri Dön
+        </a>
+    </div>
+</form>

@@ -1,0 +1,93 @@
+﻿@model Drone
+
+<form method="post" enctype="multipart/form-data">
+    <input asp-for="Id" hidden />
+    <input asp-for="ResimUrl" hidden />
+
+    <div class="border p-3 mt-5">
+        <div class="row pb-3">
+            <h2 class="text-primary">Drone Bilgilerini Güncelle</h2>
+            <hr />
+        </div>
+
+        <div class="row">
+            <div class="col-9">
+                <div class="mb-3">
+                    <label asp-for="ModelAdi" class="p-0"></label>
+                    <input asp-for="ModelAdi" class="form-control" />
+                    <span asp-validation-for="ModelAdi" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DroneTuruId" class="p-0"></label>
+                    <select asp-for="DroneTuruId" asp-items="ViewBag.DroneTuruList" class="form-select">
+                        <option disabled>-- Drone Türü Seçiniz --</option>
+                    </select>
+                    <span asp-validation-for="DroneTuruId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ShgmSinifi" class="p-0"></label>
+                    <select asp-for="ShgmSinifi" class="form-select">
+                        <option value="İHA-0">İHA-0 (500 gr – 4 kg)</option>
+                        <option value="İHA-1">İHA-1 (4 kg – 25 kg)</option>
+                        <option value="İHA-2">İHA-2 (25 kg – 150 kg)</option>
+                        <option value="İHA-3">İHA-3 (150 kg ve üzeri)</option>
+                    </select>
+                    <span asp-validation-for="ShgmSinifi" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Uretici" class="p-0"></label>
+                    <input asp-for="Uretici" class="form-control" />
+                    <span asp-validation-for="Uretici" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Aciklama" class="p-0"></label>
+                    <input asp-for="Aciklama" class="form-control" />
+                    <span asp-validation-for="Aciklama" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="UcusSuresi" class="p-0"></label>
+                    <input asp-for="UcusSuresi" class="form-control" />
+                    <span asp-validation-for="UcusSuresi" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Fiyat" class="p-0"></label>
+                    <input asp-for="Fiyat" class="form-control" />
+                    <span asp-validation-for="Fiyat" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ResimUrl" class="p-0">Yeni Görsel Seç (İsteğe Bağlı)</label>
+                    <input type="file" name="file" accept="image/*" class="form-control" />
+                </div>
+
+                <button type="submit" class="btn btn-lg btn-primary" style="width:200px">Güncelle</button>
+                <a asp-controller="Drone" asp-action="Index" class="btn btn-lg btn-secondary" style="width:250px">
+                    Envantere Geri Dön
+                </a>
+            </div>
+
+            <!-- Sağ tarafta mevcut görsel önizlemesi -->
+            <div class="col-3 text-center">
+                @if (!string.IsNullOrEmpty(Model.ResimUrl))
+                {
+                    <p class="fw-bold text-muted">Mevcut Görsel</p>
+                    <img src="@Model.ResimUrl" class="img-thumbnail shadow-sm" style="max-height:220px; object-fit:cover;" />
+                }
+                else
+                {
+                    <div class="border rounded p-4 text-muted bg-light">Görsel Yüklenmemiş</div>
+                }
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

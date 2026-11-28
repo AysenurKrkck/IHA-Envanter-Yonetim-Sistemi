@@ -1,0 +1,174 @@
+﻿@model List<Drone>
+
+@if (TempData["basarili"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+        <strong>Başarılı!</strong> @TempData["basarili"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="container">
+    <div class="row pt-4 pb-3 align-items-center">
+        <div class="col-6">
+            <h2 class="text-primary mb-0">Drone Envanteri</h2>
+        </div>
+        <div class="col-6 text-end">
+            <a asp-controller="Drone" asp-action="Ekle" class="btn btn-lg btn-primary">
+                + Yeni Drone Ekle
+            </a>
+        </div>
+    </div>
+
+    <!-- Arama ve Çift Kriterli Filtreleme Formu -->
+    <div class="card bg-light border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <form method="get" asp-controller="Drone" asp-action="Index" class="row g-3 align-items-center">
+                <div class="col-md-4">
+                    <input type="text" name="aramaKelimesi" value="@ViewBag.AramaKelimesi"
+                           class="form-control" placeholder="Model adı veya üretici ara..." />
+                </div>
+                <div class="col-md-3">
+                    <select name="turId" asp-items="ViewBag.DroneTuruList" class="form-select">
+                        <option value="">-- Tüm Görev Türleri --</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select name="shgmSinifi" asp-items="ViewBag.ShgmSinifList" class="form-select">
+                        <option value="">-- SHGM Sınıfı --</option>
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary w-100">Filtrele</button>
+                    <a asp-controller="Drone" asp-action="Index" class="btn btn-outline-secondary">Temizle</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-warning">
+            Arama kriterlerinize uygun kayıt bulunamadı.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Görsel</th>
+                    <th>Model Adı</th>
+                    <th>Üretici</th>
+                    <th>Görev Türü</th>
+                    <th>SHGM Sınıfı</th>
+                    <th>Uçuş Süresi</th>
+                    <th>Fiyat</th>
+                    <th class="text-center" style="width: 280px;">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var drone in Model)
+                {
+                    <tr>
+                        <td class="text-center" style="width:95px;">
+                            @if (!string.IsNullOrEmpty(drone.ResimUrl))
+                            {
+                                <img src="@drone.ResimUrl" style="width:80px; height:52px; object-fit:cover; border-radius:6px;" />
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Görsel Yok</span>
+                            }
+                        </td>
+                        <td class="fw-bold">@drone.ModelAdi</td>
+                        <td>@drone.Uretici</td>
+                        <td><span class="badge bg-info text-dark">@drone.DroneTuru?.Ad</span></td>
+                        <td><span class="badge bg-warning text-dark fw-semibold">@drone.ShgmSinifi</span></td>
+                        <td>@drone.UcusSuresi dk</td>
+                        <td>@drone.Fiyat.ToString("N2") ₺</td>
+                        <td class="text-center">
+                            <button type="button" class="btn btn-info btn-sm text-dark fw-semibold me-1"
+                                    data-bs-toggle="modal" data-bs-target="#detayModal-@drone.Id">
+                                <i class="bi bi-eye"></i> Detay
+                            </button>
+
+                            <a asp-controller="Drone" asp-action="Guncelle" asp-route-id="@drone.Id"
+                               class="btn btn-success btn-sm me-1">
+                                <i class="bi bi-pencil-square"></i> Güncelle
+                            </a>
+
+                            <a asp-controller="Drone" asp-action="Sil" asp-route-id="@drone.Id"
+                               class="btn btn-danger btn-sm">
+                                <i class="bi bi-trash"></i> Sil
+                            </a>
+
+                            <!-- Detay Modal Penceresi -->
+                            <div class="modal fade text-start" id="detayModal-@drone.Id" tabindex="-1" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered modal-lg">
+                                    <div class="modal-content" style="background-color: #131c31; border: 1px solid #263450; color: #f1f5f9;">
+                                        <div class="modal-header" style="border-bottom: 1px solid #263450;">
+                                            <h5 class="modal-title text-primary fw-bold">
+                                                <i class="bi bi-airplane-engines me-2"></i>@drone.ModelAdi — Teknik Künye
+                                            </h5>
+                                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="row g-4 align-items-center">
+                                                <div class="col-md-5 text-center">
+                                                    @if (!string.IsNullOrEmpty(drone.ResimUrl))
+                                                    {
+                                                        <img src="@drone.ResimUrl" class="img-fluid rounded shadow" style="max-height: 230px; object-fit: cover; border: 1px solid #263450;" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="p-5 rounded text-muted" style="background-color: #090e1a; border: 1px dashed #334155;">
+                                                            <i class="bi bi-image fs-1 d-block mb-2"></i>
+                                                            Görsel Eklenmemiş
+                                                        </div>
+                                                    }
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <ul class="list-group list-group-flush">
+                                                        <li class="list-group-item d-flex justify-content-between">
+                                                            <span class="text-muted">Görev / Platform Türü:</span>
+                                                            <span class="badge bg-info text-dark">@drone.DroneTuru?.Ad</span>
+                                                        </li>
+                                                        <li class="list-group-item d-flex justify-content-between">
+                                                            <span class="text-muted">SHGM Yasal Sınıfı:</span>
+                                                            <span class="badge bg-warning text-dark fw-semibold">@drone.ShgmSinifi</span>
+                                                        </li>
+                                                        <li class="list-group-item d-flex justify-content-between">
+                                                            <span class="text-muted">Üretici Firma:</span>
+                                                            <strong>@drone.Uretici</strong>
+                                                        </li>
+                                                        <li class="list-group-item d-flex justify-content-between">
+                                                            <span class="text-muted">Maks. Uçuş Süresi:</span>
+                                                            <strong>@drone.UcusSuresi dakika</strong>
+                                                        </li>
+                                                        <li class="list-group-item d-flex justify-content-between">
+                                                            <span class="text-muted">Birim Maliyet:</span>
+                                                            <strong class="text-primary">@drone.Fiyat.ToString("N2") ₺</strong>
+                                                        </li>
+                                                        <li class="list-group-item">
+                                                            <span class="text-muted d-block mb-1">Teknik Açıklama / Görev Tanımı:</span>
+                                                            <span>@(string.IsNullOrWhiteSpace(drone.Aciklama) ? "Açıklama girilmemiş." : drone.Aciklama)</span>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer" style="border-top: 1px solid #263450;">
+                                            <a asp-controller="Drone" asp-action="Guncelle" asp-route-id="@drone.Id" class="btn btn-success btn-sm">Düzenle</a>
+                                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Kapat</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

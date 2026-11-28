@@ -1,0 +1,56 @@
+﻿@model List<DroneTuru>
+
+@if (TempData["basarili"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+        <strong>Başarılı!</strong> @TempData["basarili"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["hata"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+        <strong>İşlem Engellendi!</strong> @TempData["hata"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="container">
+    <div class="row pt-4 pb-3">
+        <div class="col-6">
+            <h2 class="text-primary">Drone Türleri</h2>
+        </div>
+        <div class="col-6 text-end">
+            <a asp-controller="DroneTuru" asp-action="Ekle" class="btn btn-lg btn-primary">
+                Yeni Drone Türü Oluştur
+            </a>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Drone Türü</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var droneTuru in Model)
+            {
+                <tr>
+                    <td>@droneTuru.Id</td>
+                    <td>@droneTuru.Ad</td>
+                    <td>
+                        <a asp-controller="DroneTuru" asp-action="Guncelle" asp-route-id="@droneTuru.Id" class="btn btn-success" style="width:150px">Güncelle</a>
+                    </td>
+                    <td>
+                        <a asp-controller="DroneTuru" asp-action="Sil" asp-route-id="@droneTuru.Id" class="btn btn-danger" style="width:150px">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
